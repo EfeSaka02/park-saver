@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parking Spot Saver</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <!-- browser tab icon -->
+    <link rel="apple-touch-icon" href="icons/icon-maskable-512.png" />
+    <!-- iPhone home screen icon -->
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Parking Spot Saver</h1>
+      <p id="offline-banner" class="offline-banner" hidden>
+        You are offline. Your saved spots are still available.
+      </p>
+    </header>
+
+    <main>
+      <!-- Save Section -->
+      <section id="view-save" class="view active">
+        <h2>Save your parking spot</h2>
+        <button id="park-btn" class="primary-btn">I parked here</button>
+        <p id="status" role="status"></p>
+
+        <label for="note">Note (level, pillar...)</label>
+        <input id="note" type="text" placeholder="e.g. B2, red pillar" />
+
+        <label for="photo">Photo</label>
+        <input id="photo" type="file" accept="image/*" capture="environment" />
+
+        <label for="timer">Parking time (optional)</label>
+        <select id="timer">
+          <option value="">No time limit</option>
+          <option value="30">30 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="120">2 hours</option>
+        </select>
+      </section>
+
+      <!-- History Section -->
+      <section id="view-history" class="view">
+        <h2>Saved spots</h2>
+        <ul id="spot-list" class="spot-list"></ul>
+      </section>
+
+      <!-- Details Section -->
+      <section id="view-details" class="view">
+        <button id="back-btn" class="link-btn">← Back</button>
+        <h2>Spot details</h2>
+        <div id="details-content"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="save">Save</button>
+      <button class="nav-btn" data-view="history">History</button>
+    </nav>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
